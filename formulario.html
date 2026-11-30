@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Avalie os produtos e o atendimento da Açaiteira My Dream.">
+    <meta name="description" content="Avalie os produtos e atendimento da Açaiteira My Dream com o formulário de avaliação de produto.">
     <meta name="author" content="Ana Carolina da Silva Torrilhas">
-    <title>Avaliação de produto | Açaiteira My Dream</title>
+    <title>Revisão de Produto | Açaiteira My Dream</title>
     <link rel="stylesheet" href="estilos/formulario.css">
     <script src="scripts/formulario.js" defer></script>
 </head>
@@ -17,48 +17,48 @@
     </header>
 
     <main id="conteudo">
-        <h1 id="titulo-formulario">Avalie sua experiência</h1>
+        <h1 id="titulo-formulario">Avaliação de produto</h1>
         <p class="intro">Conte como foi sua visita ou pedido. Sua opinião ajuda a Açaiteira My Dream a melhorar.</p>
 
         <form method="get" action="avaliacao.html" aria-labelledby="titulo-formulario">
-            <label for="produto">Qual produto você experimentou?</label>
+            <label for="produto">Nome do Produto</label>
             <select id="produto" name="produto" required>
-                <option value="" selected disabled>Selecione um produto</option>
-                <option value="acai-tradicional">Açaí tradicional</option>
-                <option value="acai-com-frutas">Açaí com frutas</option>
-                <option value="acai-complementos">Açaí com complementos</option>
-                <option value="outro">Outro</option>
+                <option value="" selected disabled>Selecione um Produto...</option>
             </select>
 
             <fieldset>
-                <legend>Como você avalia sua experiência?</legend>
-                <label for="nota-1"><input id="nota-1" name="avaliacao" type="radio" value="1" required> 1 - Ruim</label>
-                <label for="nota-2"><input id="nota-2" name="avaliacao" type="radio" value="2" required> 2 - Regular</label>
-                <label for="nota-3"><input id="nota-3" name="avaliacao" type="radio" value="3" required> 3 - Boa</label>
-                <label for="nota-4"><input id="nota-4" name="avaliacao" type="radio" value="4" required> 4 - Muito boa</label>
-                <label for="nota-5"><input id="nota-5" name="avaliacao" type="radio" value="5" required> 5 - Excelente</label>
+                <legend>Classificação Geral</legend>
+                <label for="nota-1"><input id="nota-1" name="avaliacao" type="radio" value="1" required> ★☆☆☆☆ (1 estrela)</label>
+                <label for="nota-2"><input id="nota-2" name="avaliacao" type="radio" value="2" required> ★★☆☆☆ (2 estrelas)</label>
+                <label for="nota-3"><input id="nota-3" name="avaliacao" type="radio" value="3" required> ★★★☆☆ (3 estrelas)</label>
+                <label for="nota-4"><input id="nota-4" name="avaliacao" type="radio" value="4" required> ★★★★☆ (4 estrelas)</label>
+                <label for="nota-5"><input id="nota-5" name="avaliacao" type="radio" value="5" required> ★★★★★ (5 estrelas)</label>
             </fieldset>
 
-            <label for="data-visita">Em que data você visitou ou fez seu pedido?</label>
+            <label for="data-visita">Data de Instalação</label>
             <input id="data-visita" name="data-visita" type="date" required>
 
             <fieldset>
-                <legend>O que você mais gostou? (selecione todas as opções aplicáveis)</legend>
-                <label for="gostei-sabor"><input id="gostei-sabor" name="destaques" type="checkbox" value="sabor"> Sabor do açaí</label>
-                <label for="gostei-acompanhamentos"><input id="gostei-acompanhamentos" name="destaques" type="checkbox" value="acompanhamentos"> Variedade de acompanhamentos</label>
-                <label for="gostei-porcao"><input id="gostei-porcao" name="destaques" type="checkbox" value="porcao"> Tamanho da porção</label>
-                <label for="gostei-atendimento"><input id="gostei-atendimento" name="destaques" type="checkbox" value="atendimento"> Atendimento</label>
+                <legend>Recursos Úteis (selecione todas as opções aplicáveis)</legend>
+                <label for="recurso-qualidade"><input id="recurso-qualidade" name="recursos" type="checkbox" value="qualidade"> Qualidade do produto</label>
+                <label for="recurso-sabor"><input id="recurso-sabor" name="recursos" type="checkbox" value="sabor"> Sabor e textura</label>
+                <label for="recurso-variedade"><input id="recurso-variedade" name="recursos" type="checkbox" value="variedade"> Variedade de acompanhamentos</label>
+                <label for="recurso-atendimento"><input id="recurso-atendimento" name="recursos" type="checkbox" value="atendimento"> Atendimento rápido</label>
             </fieldset>
 
-            <label for="comentario">Deixe um comentário (opcional)</label>
-            <textarea id="comentario" name="comentario" rows="5" maxlength="500" placeholder="Conte o que achou..."></textarea>
+            <label for="comentario">Avaliação Escrita (opcional)</label>
+            <textarea id="comentario" name="comentario" rows="5" maxlength="500" placeholder="Escreva sua avaliação..."></textarea>
+
+            <label for="nome-usuario">Nome de Usuário (opcional)</label>
+            <input id="nome-usuario" name="nome-usuario" type="text" autocomplete="name">
 
             <button type="submit">Enviar avaliação</button>
         </form>
     </main>
 
     <footer class="site-footer">
-        <p><a href="projeto/planejamentodosite.html">Voltar ao planejamento do site</a></p>
+        <p>© <span id="ano-atual"></span> Açaiteira My Dream | WDD 131 · <a href="projeto/index.html">Visite nosso site</a></p>
+        <p>Última modificação: <span id="ultima-modificacao"></span></p>
     </footer>
 </body>
 </html>

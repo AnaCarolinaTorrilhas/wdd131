@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore as tigelas de açaí, frutas e acompanhamentos da Açaiteira My Dream em Cuiabá. Personalize sua combinação.">
+    <meta name="author" content="Ana Carolina da Silva Torrilhas">
+    <title>Cardápio | Açaiteira My Dream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Açaiteira My Dream — início">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M9 19h30l-3 17H12L9 19Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M7 17c3-5 7 3 10-2s7 3 10-1 7 3 14-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M17 25h14M19 30h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Açaiteira <strong>My Dream</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="cardapio.html" aria-current="page">Cardápio</a>
+            <a href="contato.html">Localização e contato</a>
+            <a class="cart-link" href="#cardapio">Sacola <span class="cart-count" data-cart-count aria-label="0 itens na sacola">0</span></a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section class="page-intro">
+            <p class="eyebrow">Açaí do seu jeito</p>
+            <h1>Uma combinação para cada vontade.</h1>
+            <p>Descubra os sabores da casa: do clássico com banana e granola às tigelas cheias de frutas. Escolha uma para começar e personalize seus acompanhamentos.</p>
+        </section>
+
+        <section class="content-section menu-section" id="cardapio" aria-labelledby="menu-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Escolha por sabor</p>
+                    <h2 id="menu-heading">Encontre sua favorita</h2>
+                </div>
+                <div class="filter-field">
+                    <label for="category-filter">Filtrar por categoria</label>
+                    <select id="category-filter">
+                        <option value="todos">Todas as opções</option>
+                        <option value="classicos">Clássicos</option>
+                        <option value="frutas">Com frutas</option>
+                        <option value="especiais">Especiais da casa</option>
+                    </select>
+                </div>
+            </div>
+            <p class="results-count" data-results-count aria-live="polite"></p>
+            <div class="product-grid menu-grid" data-menu-products aria-live="polite"></div>
+            <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
+            <noscript><p>Ative o JavaScript para filtrar o cardápio e adicionar itens à sacola.</p></noscript>
+        </section>
+
+        <section class="add-ons" aria-labelledby="addons-heading">
+            <div>
+                <p class="eyebrow">Finalize do seu jeito</p>
+                <h2 id="addons-heading">Acompanhamentos para deixar sua tigela especial</h2>
+            </div>
+            <ul class="addon-list">
+                <li>Banana e morango</li>
+                <li>Granola crocante</li>
+                <li>Castanhas e nozes</li>
+                <li>Combinações de frutas</li>
+            </ul>
+        </section>
+
+        <section class="promo-photo" aria-label="Sugestão de apresentação de açaí">
+            <img src="../imagens/acai-com-frutas.jpg" alt="Tigela de açaí com frutas e acompanhamentos" width="960" height="600" loading="lazy" decoding="async">
+            <p>Tem uma combinação em mente? <a href="contato.html">Fale com a gente</a> e consulte as opções disponíveis.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html">Açaiteira <strong>My Dream</strong></a>
+        <p>Av. das Flores, 1234 · Jardim Cuiabá · Cuiabá - MT</p>
+        <p><a href="../formulario.html">Avalie sua experiência</a> · <a href="planejamentodosite.html">Planejamento do projeto</a></p>
+        <p class="photo-credits">Fotos: <a href="https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_bowl_(6469934187).jpg" target="_blank" rel="noopener noreferrer">Phil Whitehouse</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Acai_bowl_-_A%C3%A7a%C3%AD_na_tigela.jpg" target="_blank" rel="noopener noreferrer">chahayes</a> (CC BY 2.0) e <a href="https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_na_tigela.jpeg" target="_blank" rel="noopener noreferrer">Olga Kreglicka</a> (CC BY-SA 3.0), via Wikimedia Commons. Frutas: <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+        <p>© <span data-current-year></span> Açaiteira My Dream · WDD 131</p>
+    </footer>
+</body>
+</html>

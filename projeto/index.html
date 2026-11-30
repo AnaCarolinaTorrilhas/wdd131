@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Açaí cremoso, frutas frescas e acompanhamentos deliciosos na Açaiteira My Dream, em Cuiabá. Veja o cardápio e fale com a gente.">
+    <meta name="author" content="Ana Carolina da Silva Torrilhas">
+    <title>Açaiteira My Dream | Açaí do seu jeito em Cuiabá</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Açaiteira My Dream — início">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M9 19h30l-3 17H12L9 19Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M7 17c3-5 7 3 10-2s7 3 10-1 7 3 14-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M17 25h14M19 30h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Açaiteira <strong>My Dream</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a href="index.html" aria-current="page">Início</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html">Localização e contato</a>
+            <a class="cart-link" href="cardapio.html#cardapio">Sacola <span class="cart-count" data-cart-count aria-label="0 itens na sacola">0</span></a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Cuiabá · açaí feito para você</p>
+                <h1>Seu dia merece uma colherada de sonho.</h1>
+                <p>Açaí cremoso, frutas fresquinhas e combinações irresistíveis. Escolha seus acompanhamentos favoritos e transforme qualquer pausa em um momento especial.</p>
+                <div class="hero-actions">
+                    <a class="button button-light" href="cardapio.html">Conheça o cardápio</a>
+                    <a class="text-link" href="contato.html">Como pedir <span aria-hidden="true">→</span></a>
+                </div>
+                <ul class="hero-highlights" aria-label="Destaques">
+                    <li>Frutas frescas</li>
+                    <li>Combinações deliciosas</li>
+                    <li>Pedido fácil pelo WhatsApp</li>
+                </ul>
+            </div>
+            <img class="hero-image" src="../imagens/acai-com-frutas.jpg" alt="Tigela de açaí coberta com frutas e acompanhamentos" width="960" height="600" fetchpriority="high">
+        </section>
+
+        <section class="quality-strip" aria-label="O que torna nossas tigelas especiais">
+            <article>
+                <span class="quality-number" aria-hidden="true">01</span>
+                <div><h2>Fruta de verdade</h2><p>Colorida, fresquinha e pronta para combinar.</p></div>
+            </article>
+            <article>
+                <span class="quality-number" aria-hidden="true">02</span>
+                <div><h2>Seu açaí, seu jeito</h2><p>Escolha uma combinação e personalize.</p></div>
+            </article>
+            <article>
+                <span class="quality-number" aria-hidden="true">03</span>
+                <div><h2>Uma pausa feliz</h2><p>Sabor gostoso para deixar o dia mais leve.</p></div>
+            </article>
+        </section>
+
+        <section class="content-section popular-section" aria-labelledby="populares-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Feitas para dar vontade</p>
+                    <h2 id="populares-heading">Conheça as combinações</h2>
+                </div>
+                <a class="text-link" href="cardapio.html">Ver opções do cardápio <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="product-grid" data-featured-products aria-live="polite"></div>
+            <noscript><p>Ative o JavaScript para ver os produtos e montar sua sacola.</p></noscript>
+            <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="ingredients-section" aria-labelledby="ingredients-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Ingredientes que fazem a diferença</p>
+                    <h2 id="ingredients-heading">Cada camada tem seu encanto.</h2>
+                </div>
+                <p>Frutas maduras, açaí cremoso e aquele toque crocante que completa a tigela.</p>
+            </div>
+            <div class="ingredients-grid">
+                <figure class="ingredient-card">
+                    <img src="../imagens/mix-frutas.webp" alt="Prato com banana, morangos e uma variedade de frutas frescas" width="960" height="700" loading="lazy" decoding="async">
+                    <figcaption><strong>Frutas frescas</strong><span>Um toque naturalmente delicioso.</span></figcaption>
+                </figure>
+                <figure class="ingredient-card">
+                    <img src="../imagens/acai-com-frutas.jpg" alt="Tigela de açaí decorada com frutas e acompanhamentos" width="960" height="600" loading="lazy" decoding="async">
+                    <figcaption><strong>Frutas e acompanhamentos</strong><span>Um mix colorido para deixar cada tigela especial.</span></figcaption>
+                </figure>
+                <figure class="ingredient-card">
+                    <img src="../imagens/acai-real.jpg" alt="Açaí servido com banana fatiada" width="960" height="640" loading="lazy" decoding="async">
+                    <figcaption><strong>Banana fresquinha</strong><span>Doçura natural para combinar com açaí.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="visit-banner" aria-labelledby="visit-heading">
+            <div>
+                <p class="eyebrow">Estamos em Cuiabá</p>
+                <h2 id="visit-heading">Seu próximo açaí está esperando por você.</h2>
+                <p>Av. das Flores, 1234 · Jardim Cuiabá · Cuiabá - MT</p>
+            </div>
+            <a class="button button-light" href="contato.html">Ver endereço e contato</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html">Açaiteira <strong>My Dream</strong></a>
+        <p>Av. das Flores, 1234 · Jardim Cuiabá · Cuiabá - MT</p>
+        <p><a href="../formulario.html">Avalie sua experiência</a> · <a href="planejamentodosite.html">Planejamento do projeto</a></p>
+        <p class="photo-credits">Fotos: <a href="https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_bowl_(6469934187).jpg" target="_blank" rel="noopener noreferrer">Phil Whitehouse</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Acai_bowl_-_A%C3%A7a%C3%AD_na_tigela.jpg" target="_blank" rel="noopener noreferrer">chahayes</a> (CC BY 2.0) e <a href="https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_na_tigela.jpeg" target="_blank" rel="noopener noreferrer">Olga Kreglicka</a> (CC BY-SA 3.0), via Wikimedia Commons. Frutas: <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+        <p>© <span data-current-year></span> Açaiteira My Dream · WDD 131</p>
+    </footer>
+</body>
+</html>
