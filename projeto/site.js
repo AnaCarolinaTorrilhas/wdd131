@@ -11,11 +11,11 @@ const produtos = [
     {
         id: "acai-frutas",
         nome: "Frutas do dia",
-        descricao: "Açaí com manga, frutas vermelhas e coco fresco.",
+        descricao: "Açaí cremoso com morango, banana e kiwi fresquinho.",
         categoria: "frutas",
         selo: "Fresquinho",
         imagem: "acai-com-frutas.jpg",
-        textoAlternativo: "Tigela de açaí com manga, frutas vermelhas e coco"
+        textoAlternativo: "Tigela de açaí com banana, morangos e kiwi"
     },
     {
         id: "acai-crocante",
@@ -23,17 +23,17 @@ const produtos = [
         descricao: "Açaí com banana, granola e coco para dar textura.",
         categoria: "especiais",
         selo: "Especial",
-        imagem: "acai-banana-granola.jpg",
+        imagem: "acai-crocante.png",
         textoAlternativo: "Açaí com banana, granola e coco para uma cobertura crocante"
     },
     {
         id: "acai-tropical",
         nome: "Tropical",
-        descricao: "Açaí com manga e frutas vermelhas, inspirado nos sabores tropicais.",
+        descricao: "Açaí com morango, banana, manga, kiwi e granola crocante.",
         categoria: "frutas",
         selo: "Levinho",
-        imagem: "acai-com-frutas.jpg",
-        textoAlternativo: "Açaí com frutas coloridas, manga, frutas vermelhas e coco"
+        imagem: "acai-tropical.jpg",
+        textoAlternativo: "Tigela de açaí com morango, banana, manga, kiwi e granola"
     },
     {
         id: "acai-tradicional",
@@ -47,11 +47,11 @@ const produtos = [
     {
         id: "acai-my-dream",
         nome: "My Dream",
-        descricao: "Açaí com frutas coloridas, coco e acompanhamentos da casa.",
+        descricao: "Açaí servido com banana, morango e kiwi, uma mistura da casa.",
         categoria: "especiais",
         selo: "Da casa",
         imagem: "acai-com-frutas.jpg",
-        textoAlternativo: "Tigela de açaí com manga, frutas vermelhas e coco"
+        textoAlternativo: "Tigela de açaí com banana, morangos e kiwi"
     }
 ];
 
