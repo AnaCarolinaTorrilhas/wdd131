@@ -60,19 +60,35 @@ const menuContainer = document.querySelector("[data-menu-products]");
 const featuredContainer = document.querySelector("[data-featured-products]");
 const cartStatus = document.querySelector("[data-cart-status]");
 const cartCountElements = document.querySelectorAll("[data-cart-count]");
+const cartContainer = document.querySelector("[data-cart-items]");
+const cartSummary = document.querySelector("[data-cart-summary]");
 
 function getSavedCart() {
     const savedCart = localStorage.getItem("myDreamCart");
     return savedCart ? JSON.parse(savedCart) : {};
 }
 
+function getCartQuantity(cart, productId) {
+    const quantity = Number(cart[productId]);
+    return Number.isInteger(quantity) && quantity > 0 ? quantity : 0;
+}
+
+function setCartStatus(message) {
+    if (cartStatus) {
+        cartStatus.textContent = message;
+    }
+}
+
 function updateCartCount() {
     const cart = getSavedCart();
-    const itemCount = Object.values(cart).reduce((total, quantity) => total + quantity, 0);
+    const itemCount = produtos.reduce(
+        (total, product) => total + getCartQuantity(cart, product.id),
+        0
+    );
 
     cartCountElements.forEach((element) => {
         element.textContent = `${itemCount}`;
-        element.setAttribute("aria-label", `${itemCount} itens na sacola`);
+        element.setAttribute("aria-label", `${itemCount} ${itemCount === 1 ? "item" : "itens"} na sacola`);
     });
 }
 
@@ -88,6 +104,53 @@ function createProductCard(product) {
             </div>
         </article>
     `;
+}
+
+function createCartItem(product, quantity) {
+    return `
+        <article class="cart-item">
+            <div class="cart-item-details">
+                <h3>${product.nome}</h3>
+                <p>${product.descricao}</p>
+            </div>
+            <div class="cart-item-controls">
+                <div class="cart-quantity" role="group" aria-label="Quantidade de ${product.nome}">
+                    <button class="quantity-button" type="button" data-cart-decrease="${product.id}" aria-label="Diminuir quantidade de ${product.nome}" ${quantity === 1 ? "disabled" : ""}>-</button>
+                    <output aria-label="Quantidade: ${quantity}">${quantity}</output>
+                    <button class="quantity-button" type="button" data-cart-increase="${product.id}" aria-label="Aumentar quantidade de ${product.nome}">+</button>
+                </div>
+                <button class="cart-remove" type="button" data-cart-remove="${product.id}">Remover</button>
+            </div>
+        </article>
+    `;
+}
+
+function renderCart() {
+    if (!cartContainer) {
+        return;
+    }
+
+    const cart = getSavedCart();
+    const items = produtos.filter((product) => getCartQuantity(cart, product.id) > 0);
+    const itemCount = items.reduce(
+        (total, product) => total + getCartQuantity(cart, product.id),
+        0
+    );
+
+    if (cartSummary) {
+        cartSummary.textContent = `${itemCount} ${itemCount === 1 ? "item" : "itens"} na sacola`;
+    }
+
+    if (items.length === 0) {
+        cartContainer.innerHTML = `
+            <p class="cart-empty">Sua sacola está vazia. <a href="#cardapio">Explore o cardápio</a>.</p>
+        `;
+        return;
+    }
+
+    cartContainer.innerHTML = `${items.map((product) =>
+        createCartItem(product, getCartQuantity(cart, product.id))
+    ).join("")}`;
 }
 
 function renderProductList(container, list) {
@@ -127,15 +190,16 @@ function addProductToCart(productId) {
     const product = produtos.find((item) => item.id === productId);
 
     if (!product) {
-        cartStatus.textContent = "Não foi possível adicionar esse produto. Atualize a página e tente novamente.";
+        setCartStatus("Não foi possível adicionar esse produto. Atualize a página e tente novamente.");
         return;
     }
 
     const cart = getSavedCart();
-    cart[product.id] = (cart[product.id] || 0) + 1;
+    cart[product.id] = getCartQuantity(cart, product.id) + 1;
     localStorage.setItem("myDreamCart", JSON.stringify(cart));
-    cartStatus.textContent = `${product.nome} foi adicionado à sua sacola. Consulte valores pelo WhatsApp.`;
+    setCartStatus(`${product.nome} foi adicionado à sua sacola. Consulte valores pelo WhatsApp.`);
     updateCartCount();
+    renderCart();
 }
 
 function handleProductClick(event) {
@@ -146,6 +210,42 @@ function handleProductClick(event) {
     }
 
     addProductToCart(addButton.dataset.addProduct);
+}
+
+function handleCartClick(event) {
+    const button = event.target.closest("[data-cart-increase], [data-cart-decrease], [data-cart-remove]");
+
+    if (!button) {
+        return;
+    }
+
+    const productId = button.dataset.cartIncrease || button.dataset.cartDecrease || button.dataset.cartRemove;
+    const product = produtos.find((item) => item.id === productId);
+
+    if (!product) {
+        setCartStatus("Não foi possível atualizar esse item. Atualize a página e tente novamente.");
+        return;
+    }
+
+    const cart = getSavedCart();
+    const quantity = getCartQuantity(cart, product.id);
+
+    if (button.hasAttribute("data-cart-remove")) {
+        delete cart[product.id];
+        setCartStatus(`${product.nome} foi removido da sua sacola.`);
+    } else if (button.hasAttribute("data-cart-increase")) {
+        cart[product.id] = quantity + 1;
+        setCartStatus(`Quantidade de ${product.nome} atualizada.`);
+    } else if (quantity > 1) {
+        cart[product.id] = quantity - 1;
+        setCartStatus(`Quantidade de ${product.nome} atualizada.`);
+    } else {
+        return;
+    }
+
+    localStorage.setItem("myDreamCart", JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
 }
 
 function setCurrentYear() {
@@ -168,7 +268,12 @@ if (featuredContainer) {
     featuredContainer.addEventListener("click", handleProductClick);
 }
 
+if (cartContainer) {
+    cartContainer.addEventListener("click", handleCartClick);
+}
+
 renderFeaturedProducts();
 renderMenuProducts();
 updateCartCount();
+renderCart();
 setCurrentYear();

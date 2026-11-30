@@ -429,6 +429,102 @@ h2 {
     font-weight: 700;
 }
 
+.cart-section {
+    margin: 3rem 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 1.4rem;
+    background: #f4e9f2;
+}
+
+.cart-summary {
+    margin: -0.5rem 0 1rem;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.cart-items {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--paper);
+}
+
+.cart-item-details h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.cart-item-details p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.quantity-button {
+    display: inline-grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--raspberry);
+    border-radius: 50%;
+    color: var(--berry);
+    background: var(--paper);
+    font: 700 1.1rem var(--heading);
+    cursor: pointer;
+}
+
+.quantity-button:disabled {
+    border-color: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.cart-quantity output {
+    min-width: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.cart-remove {
+    padding: 0.1rem 0;
+    border: 0;
+    color: var(--raspberry);
+    background: transparent;
+    font: 700 0.9rem var(--body);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.cart-empty {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.9rem;
+    color: var(--muted);
+    background: var(--paper);
+}
+
 .ingredients-section {
     margin-bottom: 4.5rem;
     padding: clamp(1.25rem, 4vw, 2.5rem);
@@ -812,6 +908,16 @@ h2 {
 
     .product-details {
         min-height: 0;
+    }
+
+    .cart-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cart-item-controls {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
     }
 
     .visit-banner {
