@@ -5,7 +5,7 @@ const produtos = [
         descricao: "Açaí cremoso com banana, granola e coco ralado.",
         categoria: "classicos",
         selo: "Queridinho",
-        imagem: "acai-banana-granola.jpg",
+        imagem: "acai-classico.jpg",
         textoAlternativo: "Açaí coberto com rodelas de banana, granola e coco ralado"
     },
     {
@@ -41,8 +41,8 @@ const produtos = [
         descricao: "Açaí cremoso servido com banana, pronto para personalizar.",
         categoria: "classicos",
         selo: "Monte o seu",
-        imagem: "acai-real.jpg",
-        textoAlternativo: "Tigela de açaí com banana fatiada"
+        imagem: "acai-tradicional.jpg",
+        textoAlternativo: "Tigela de açaí cremoso coberta com rodelas de banana"
     },
     {
         id: "acai-my-dream",
